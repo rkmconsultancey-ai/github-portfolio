@@ -361,6 +361,7 @@
     const STORAGE_KEY = "rkm_portfolio_projects_v2";
     const VIEW_KEY = "rkm_portfolio_view_mode";
     const GH_BASE = "https://github.com";
+    const LOCAL_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname) ? "/local/" : "http://127.0.0";
 
     const SAMPLE_PROJECTS = [
       { id: "RKM-PRJ-001", name: "rkm-consultance-portal", slug: "rkm-consultance-portal", category: "05. Client Portals & Consulting CRM", visibility: "PUBLIC", budget_kshs: 250000, actual: 50000, variance: 200000 },
@@ -381,9 +382,11 @@
 
     async function loadFromDisk() {
       let loaded = false;
-      for (const endpoint of ["/api/projects", "./data/projects_meta.json"]) {
+      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      const endpoints = isLocal ? ["/api/projects", "./data/projects_meta.json"] : ["./data/projects_meta.json"];
+      for (const endpoint of endpoints) {
         try {
-          const res = await fetch(endpoint);
+          const res = await fetch(endpoint + "?t=" + Date.now());
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data) && data.length > 0) {
@@ -396,8 +399,16 @@
         } catch (e) {}
       }
       if (!loaded) {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (cached && cached.length > 0) projects = cached;
+        try {
+          const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (Array.isArray(cached) && cached.length > 0) {
+            projects = cached;
+            loaded = true;
+          }
+        } catch (e) {}
+      }
+      if (!loaded) {
+        projects = [...SAMPLE_PROJECTS];
       }
       setView(currentView);
     }
