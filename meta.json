@@ -1,0 +1,17 @@
+{
+  "id": "RKM-PRJ-023",
+  "name": "github-portfolio",
+  "slug": "github-portfolio",
+  "folder": "github-portfolio",
+  "category": "10. Community, Portfolio & Sandboxes",
+  "visibility": "PUBLIC",
+  "budget": 45000,
+  "actual": 20000,
+  "variance": 25000,
+  "baseline_budget": 45000,
+  "budget_kshs": 45000,
+  "path": "~/Mjunior/Projects/github-portfolio",
+  "fhs_mount": "~/fhs_master_root/mnt/usb_projects/github-portfolio",
+  "github_url": "https://github.com/rkmconsultancey-ai/github-portfolio",
+  "status": "Active"
+}

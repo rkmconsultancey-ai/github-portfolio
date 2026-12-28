@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKM Consultance | GitHub Project Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-alt: #0f172a;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 12px 16px;
+      gap: 10px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Top Header + KPI Strip */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      flex-shrink: 0;
+    }
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .kpi-strip {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+    .kpi-item { display: flex; flex-direction: column; }
+    .kpi-label { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 13px; font-weight: 700; font-family: ui-monospace, monospace; }
+    .c-white { color: #fff; }
+    .c-sky { color: var(--accent); }
+    .c-amber { color: var(--amber); }
+    .c-green { color: var(--green); }
+
+    .actions { display: flex; gap: 6px; align-items: center; }
+    .btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); color: #082f49; }
+    .btn-amber { color: var(--amber); }
+    .btn-sky { color: var(--accent); }
+
+    /* View Toggle Pills */
+    .view-toggle {
+      display: inline-flex;
+      background: var(--panel-alt);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .view-btn.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    /* Compact Add + Filter Toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    input, select {
+      background: var(--panel-alt);
+      border: 1px solid #334155;
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      outline: none;
+      min-width: 0;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .w-id { width: 110px; }
+    .w-slug { flex: 1; }
+    .w-cat { flex: 1.1; }
+    .w-bud { width: 90px; }
+    .w-vis { width: 82px; }
+
+    /* Scrollable Viewport Container */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .content-area::-webkit-scrollbar { width: 6px; }
+    .content-area::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    /* Grid View */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-auto-rows: max-content;
+      gap: 10px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .id-group { display: flex; align-items: center; gap: 6px; }
+    .num-pill {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .badge-id {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .badge-vis { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .vis-pub { background: rgba(52, 211, 153, 0.12); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .vis-prv { background: rgba(251, 191, 36, 0.12); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+
+    .card-title { font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-cat { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .fin-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+    .fin-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; display: block; }
+    .fin-num { font-family: ui-monospace, monospace; font-weight: 600; font-size: 11px; }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Numbered List / Table View */
+    .list-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .list-table thead th {
+      position: sticky;
+      top: 0;
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    .list-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    .list-table tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+    .list-table td {
+      padding: 7px 10px;
+      font-size: 12px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .td-num { font-family: ui-monospace, monospace; font-weight: 700; color: var(--muted); width: 46px; }
+    .td-repo { font-weight: 700; color: #fff; }
+    .td-cat { color: var(--muted); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+    .td-money { font-family: ui-monospace, monospace; text-align: right; }
+    .th-right { text-align: right !important; }
+
+    .gh-link { color: var(--accent); text-decoration: none; font-size: 11px; font-weight: 600; }
+    .gh-link:hover { color: var(--accent-hover); text-decoration: underline; }
+    .btn-rm {
+      background: transparent;
+      border: none;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .btn-rm:hover { background: rgba(251, 113, 133, 0.15); }
+
+    @media (max-width: 1024px) {
+      html, body { height: auto; overflow: auto; }
+      .app-shell { height: auto; }
+      .toolbar { grid-template-columns: 1fr; }
+      .box { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Top Header & KPI Strip -->
+    <header class="top-bar">
+      <div>
+        <div class="brand-tag">RKM Consultance Ecosystem • @rkmconsultancey-ai</div>
+        <div class="brand-title">GitHub Project Portfolio &amp; Registry</div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">Projects</span><span id="kpiCount" class="kpi-val c-white">0</span></div>
+        <div class="kpi-item"><span class="kpi-label">Baseline</span><span id="kpiBudget" class="kpi-val c-sky">Kshs 0</span></div>
+        <div class="kpi-item"><span class="kpi-label">Actual</span><span id="kpiActual" class="kpi-val c-amber">Kshs 0</span></div>
+        <div class="kpi-item"><span class="kpi-label">Variance</span><span id="kpiVariance" class="kpi-val c-green">Kshs 0</span></div>
+      </div>
+
+      <div class="actions">
+        <label class="btn">
+          Import JSON
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </label>
+        <button onclick="exportJSON()" class="btn btn-sky">Export JSON</button>
+        <button onclick="resetSample()" class="btn btn-amber">Reset</button>
+      </div>
+    </header>
+
+    <!-- Single-Row Add, Search, Sort & View Toggle Toolbar -->
+    <section class="toolbar">
+      <form id="addForm" class="box">
+        <input id="fId" class="w-id" type="text" placeholder="RKM-PRJ-038" required />
+        <input id="fSlug" class="w-slug" type="text" placeholder="repo-slug" required />
+        <input id="fCategory" class="w-cat" type="text" value="05. Client Portals & Consulting CRM" required />
+        <input id="fBudget" class="w-bud" type="number" value="50000" required />
+        <select id="fVisibility" class="w-vis">
+          <option value="PUBLIC">PUBLIC</option>
+          <option value="PRIVATE">PRIVATE</option>
+        </select>
+        <button type="submit" class="btn btn-primary">+ Add</button>
+      </form>
+
+      <div class="box">
+        <input id="searchInput" style="flex:1" type="text" placeholder="Filter #1–N, ID, repo, or category..." />
+        <select id="visFilter" style="width:105px">
+          <option value="ALL">All Vis</option>
+          <option value="PUBLIC">Public</option>
+          <option value="PRIVATE">Private</option>
+        </select>
+        <select id="sortSelect" style="width:125px">
+          <option value="DEFAULT">Order: #1–N</option>
+          <option value="ID_ASC">Sort: ID (A–Z)</option>
+          <option value="NAME_ASC">Sort: Name (A–Z)</option>
+          <option value="BUDGET_DESC">Sort: Budget ↓</option>
+          <option value="VAR_DESC">Sort: Variance ↓</option>
+        </select>
+        <div class="view-toggle">
+          <button type="button" id="btnGrid" class="view-btn active" onclick="setView('grid')">Grid</button>
+          <button type="button" id="btnList" class="view-btn" onclick="setView('list')">List #1–N</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viewport-Fitted Scrollable Output Area -->
+    <main id="contentArea" class="content-area"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "rkm_portfolio_projects_v2";
+    const VIEW_KEY = "rkm_portfolio_view_mode";
+    const GH_BASE = "https://github.com";
+
+    const SAMPLE_PROJECTS = [
+      { id: "RKM-PRJ-001", name: "rkm-consultance-portal", slug: "rkm-consultance-portal", category: "05. Client Portals & Consulting CRM", visibility: "PUBLIC", budget_kshs: 250000, actual: 50000, variance: 200000 },
+      { id: "RKM-PRJ-002", name: "rkm-consultance-book-accounts", slug: "rkm-consultance-book-accounts", category: "01. Accounting & IFRS Finance", visibility: "PRIVATE", budget_kshs: 150000, actual: 45000, variance: 105000 }
+    ];
+
+    let projects = [...SAMPLE_PROJECTS];
+    let currentView = localStorage.getItem(VIEW_KEY) || "grid";
+    const fmt = (n) => "Kshs " + Number(n || 0).toLocaleString();
+
+    function setView(mode) {
+      currentView = mode;
+      localStorage.setItem(VIEW_KEY, mode);
+      document.getElementById("btnGrid").classList.toggle("active", mode === "grid");
+      document.getElementById("btnList").classList.toggle("active", mode === "list");
+      render();
+    }
+
+    async function loadFromDisk() {
+      try {
+        const res = await fetch("/api/projects");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            projects = data;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+          }
+        }
+      } catch (e) {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (cached) projects = cached;
+      }
+      setView(currentView);
+    }
+
+    async function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      render();
+      try {
+        await fetch("/api/projects", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(projects)
+        });
+      } catch (e) {
+        console.warn("Offline mode: saved to localStorage only.");
+      }
+    }
+
+    function getFilteredAndSorted() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const vis = document.getElementById("visFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = projects.filter(p => {
+        const hay = `${p.id} ${p.name} ${p.slug} ${p.category}`.toLowerCase();
+        const matchVis = vis === "ALL" || (p.visibility || "PUBLIC").toUpperCase() === vis;
+        return hay.includes(q) && matchVis;
+      });
+
+      if (sort === "ID_ASC") {
+        list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      } else if (sort === "NAME_ASC") {
+        list.sort((a, b) => String(a.slug || a.name).localeCompare(String(b.slug || b.name)));
+      } else if (sort === "BUDGET_DESC") {
+        list.sort((a, b) => Number(b.budget_kshs || b.budget || 0) - Number(a.budget_kshs || a.budget || 0));
+      } else if (sort === "VAR_DESC") {
+        list.sort((a, b) => Number(b.variance ?? 0) - Number(a.variance ?? 0));
+      }
+      return list;
+    }
+
+    function render() {
+      const filtered = getFilteredAndSorted();
+
+      const totBud = projects.reduce((s, p) => s + Number(p.budget_kshs || p.budget || 0), 0);
+      const totAct = projects.reduce((s, p) => s + Number(p.actual || 0), 0);
+      const totVar = projects.reduce((s, p) => s + Number(p.variance ?? ((p.budget_kshs || p.budget || 0) - (p.actual || 0))), 0);
+
+      document.getElementById("kpiCount").textContent = projects.length;
+      document.getElementById("kpiBudget").textContent = fmt(totBud);
+      document.getElementById("kpiActual").textContent = fmt(totAct);
+      document.getElementById("kpiVariance").textContent = fmt(totVar);
+
+      const area = document.getElementById("contentArea");
+
+      if (currentView === "list") {
+        area.innerHTML = `
+          <table class="list-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Project ID</th>
+                <th>Repository Slug</th>
+                <th>Category</th>
+                <th>Visibility</th>
+                <th class="th-right">Budget</th>
+                <th class="th-right">Actual</th>
+                <th class="th-right">Variance</th>
+                <th class="th-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((p, i) => {
+                const origIdx = projects.indexOf(p);
+                const num = i + 1;
+                const slug = p.slug || p.name;
+                const url = (p.github_url && p.github_url.includes("/rkmconsultancey-ai/")) ? p.github_url : (GH_BASE + slug);
+                const isPub = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
+                const bud = Number(p.budget_kshs || p.budget || 0);
+                const act = Number(p.actual || 0);
+                const variance = Number(p.variance ?? (bud - act));
+
+                return `
+                  <tr>
+                    <td class="td-num">#${num}</td>
+                    <td><span class="badge-id">${p.id}</span></td>
+                    <td class="td-repo">${slug}</td>
+                    <td class="td-cat" title="${p.category}">${p.category}</td>
+                    <td><span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span></td>
+                    <td class="td-money c-white">${fmt(bud)}</td>
+                    <td class="td-money c-amber">${fmt(act)}</td>
+                    <td class="td-money c-green">${fmt(variance)}</td>
+                    <td class="td-money">
+                      <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                      <button class="btn-rm" style="margin-left:8px" onclick="removeProject(${origIdx})">Remove</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      } else {
+        area.innerHTML = `
+          <div class="grid-layout">
+            ${filtered.map((p, i) => {
+              const origIdx = projects.indexOf(p);
+              const num = i + 1;
+              const slug = p.slug || p.name;
+              const url = (p.github_url && p.github_url.includes("/rkmconsultancey-ai/")) ? p.github_url : (GH_BASE + slug);
+              const isPub = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
+              const bud = Number(p.budget_kshs || p.budget || 0);
+              const act = Number(p.actual || 0);
+              const variance = Number(p.variance ?? (bud - act));
+
+              return `
+                <article class="card">
+                  <div>
+                    <div class="card-top">
+                      <div class="id-group">
+                        <span class="num-pill">#${num}</span>
+                        <span class="badge-id">${p.id}</span>
+                      </div>
+                      <span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span>
+                    </div>
+                    <div class="card-title" title="${slug}">${slug}</div>
+                    <div class="card-cat" title="${p.category}">${p.category}</div>
+                  </div>
+                  <div class="fin-row">
+                    <div><span class="fin-lbl">Budget</span><span class="fin-num c-white">${fmt(bud)}</span></div>
+                    <div><span class="fin-lbl">Actual</span><span class="fin-num c-amber">${fmt(act)}</span></div>
+                    <div><span class="fin-lbl">Variance</span><span class="fin-num c-green">${fmt(variance)}</span></div>
+                  </div>
+                  <div class="card-foot">
+                    <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">Open on GitHub &rarr;</a>
+                    <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("fId").value.trim();
+      const slug = document.getElementById("fSlug").value.trim().replace(/\s+/g, "-");
+      const category = document.getElementById("fCategory").value.trim();
+      const budget = Number(document.getElementById("fBudget").value) || 0;
+      const visibility = document.getElementById("fVisibility").value;
+
+      projects.unshift({
+        id, name: slug, slug, folder: slug, category, visibility,
+        budget, actual: 0, variance: budget, baseline_budget: budget, budget_kshs: budget,
+        path: `~/Mjunior/Projects/${slug}`,
+        fhs_mount: `~/fhs_master_root/mnt/usb_projects/${slug}`,
+        github_url: GH_BASE + slug,
+        status: "Active"
+      });
+      document.getElementById("fId").value = "";
+      document.getElementById("fSlug").value = "";
+      saveAndRender();
+    });
+
+    function removeProject(idx) {
+      const p = projects[idx];
+      if (p && confirm(`Remove ${p.id} (${p.slug || p.name})?`)) {
+        projects.splice(idx, 1);
+        saveAndRender();
+      }
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(projects, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "projects_meta.json";
+      a.click();
+    }
+
+    function resetSample() {
+      if (confirm("Reload live projects from disk?")) {
+        loadFromDisk();
+      }
+    }
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) { projects = data; saveAndRender(); }
+        } catch (err) { alert("Invalid JSON: " + err.message); }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("visFilter").addEventListener("change", render);
+    document.getElementById("sortSelect").addEventListener("change", render);
+    loadFromDisk();
+  </script>
+</body>
+</html>

@@ -1,556 +1,602 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developer Portfolio Dashboard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKM Consultance | GitHub Project Portfolio</title>
   <style>
     :root {
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --border: #d0d7de;
-      --text: #24292f;
-      --muted: #57606a;
-      --header: #24292f;
-      --accent: #2188ff;
-      --success: #2da44e;
-      --warning: #d29922;
-      --purple: #8250df;
-      --blue-soft: #ddf4ff;
-      --green-soft: #dafbe1;
-      --orange-soft: #fff8c5;
-      --danger: #cf222e;
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-alt: #0f172a;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #fb7185;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      margin: 0;
-      background-color: var(--bg);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--bg);
       color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
     }
-
-    .profile-header {
-      background-color: var(--header);
-      color: #ffffff;
-      padding: 40px 20px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-container {
-      max-width: 800px;
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 12px 16px;
+      gap: 10px;
+      max-width: 1600px;
       margin: 0 auto;
     }
 
-    .avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      border: 3px solid #57606a;
-      margin-bottom: 16px;
-      object-fit: cover;
-      background: #fff;
-    }
-
-    .profile-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 28px;
-      font-weight: 600;
-    }
-
-    .bio {
-      font-size: 16px;
-      color: #8c959f;
-      margin: 0 0 16px 0;
-      line-height: 1.5;
-    }
-
-    .meta-info {
-      font-size: 13px;
-      color: #8c959f;
-      margin-bottom: 20px;
-    }
-
-    .btn-profile {
-      display: inline-block;
-      padding: 8px 16px;
-      background-color: var(--accent);
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      border-radius: 6px;
-      font-size: 14px;
-    }
-
-    .portfolio-container {
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 20px 40px;
-    }
-
-    .dashboard-section {
-      margin-bottom: 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .dashboard-title {
-      margin: 0 0 20px 0;
-      font-size: 22px;
-      font-weight: 600;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .summary-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f6f8fa 100%);
+    /* Top Header + KPI Strip */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 10px 14px;
+      flex-shrink: 0;
     }
-
-    .summary-label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .summary-value {
-      font-size: 28px;
-      font-weight: 700;
-    }
-
-    .summary-value.green { color: var(--success); }
-    .summary-value.orange { color: var(--warning); }
-    .summary-value.blue { color: var(--accent); }
-    .summary-value.purple { color: var(--purple); }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 600;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    #repo-search {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      width: 260px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #fff;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .filter-btn.active {
-      background: var(--blue-soft);
-      border-color: rgba(33, 136, 255, 0.3);
       color: var(--accent);
     }
-
-    .repos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .repo-card {
-      background: var(--card);
+    .brand-title { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .kpi-strip {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: var(--panel-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
+      padding: 6px 12px;
+    }
+    .kpi-item { display: flex; flex-direction: column; }
+    .kpi-label { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 13px; font-weight: 700; font-family: ui-monospace, monospace; }
+    .c-white { color: #fff; }
+    .c-sky { color: var(--accent); }
+    .c-amber { color: var(--amber); }
+    .c-green { color: var(--green); }
+
+    .actions { display: flex; gap: 6px; align-items: center; }
+    .btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); color: #082f49; }
+    .btn-amber { color: var(--amber); }
+    .btn-sky { color: var(--accent); }
+
+    /* View Toggle Pills */
+    .view-toggle {
+      display: inline-flex;
+      background: var(--panel-alt);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .view-btn.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    /* Compact Add + Filter Toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    input, select {
+      background: var(--panel-alt);
+      border: 1px solid #334155;
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      outline: none;
+      min-width: 0;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .w-id { width: 110px; }
+    .w-slug { flex: 1; }
+    .w-cat { flex: 1.1; }
+    .w-bud { width: 90px; }
+    .w-vis { width: 82px; }
+
+    /* Scrollable Viewport Container */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .content-area::-webkit-scrollbar { width: 6px; }
+    .content-area::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    /* Grid View */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-auto-rows: max-content;
+      gap: 10px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 180px;
-    }
-
-    .repo-card h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-    }
-
-    .repo-card p {
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 0 0 16px;
-      min-height: 42px;
-    }
-
-    .card-footer {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .id-group { display: flex; align-items: center; gap: 6px; }
+    .num-pill {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .badge-id {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .badge-vis { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .vis-pub { background: rgba(52, 211, 153, 0.12); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .vis-prv { background: rgba(251, 191, 36, 0.12); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+
+    .card-title { font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-cat { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .fin-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+    .fin-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; display: block; }
+    .fin-num { font-family: ui-monospace, monospace; font-weight: 600; font-size: 11px; }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Numbered List / Table View */
+    .list-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .list-table thead th {
+      position: sticky;
+      top: 0;
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    .list-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    .list-table tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+    .list-table td {
+      padding: 7px 10px;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
+      vertical-align: middle;
+      white-space: nowrap;
     }
+    .td-num { font-family: ui-monospace, monospace; font-weight: 700; color: var(--muted); width: 46px; }
+    .td-repo { font-weight: 700; color: #fff; }
+    .td-cat { color: var(--muted); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+    .td-money { font-family: ui-monospace, monospace; text-align: right; }
+    .th-right { text-align: right !important; }
 
-    .badge {
-      background-color: #eaeef2;
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-weight: 500;
+    .gh-link { color: var(--accent); text-decoration: none; font-size: 11px; font-weight: 600; }
+    .gh-link:hover { color: var(--accent-hover); text-decoration: underline; }
+    .btn-rm {
+      background: transparent;
+      border: none;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
+    .btn-rm:hover { background: rgba(251, 113, 133, 0.15); }
 
-    .badge-check {
-      background-color: var(--green-soft);
-      color: #1a7f37;
-      border: 1px solid rgba(45, 164, 78, 0.2);
-    }
-
-    .badge-warn {
-      background: var(--orange-soft);
-      color: #9a6700;
-      border: 1px solid rgba(210, 153, 34, 0.15);
-    }
-
-    .repo-link {
-      font-size: 13px;
-      color: #0969da;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .loading-text, .error-text, .empty-text {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .error-box {
-      background: #fff8f8;
-      border: 1px solid rgba(207, 34, 46, 0.2);
-      color: var(--danger);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 14px 0 20px;
-      font-size: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .section-heading {
-        align-items: flex-start;
-      }
-
-      #repo-search {
-        width: 100%;
-      }
-
-      .toolbar {
-        width: 100%;
-      }
+    @media (max-width: 1024px) {
+      html, body { height: auto; overflow: auto; }
+      .app-shell { height: auto; }
+      .toolbar { grid-template-columns: 1fr; }
+      .box { flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
-  <header class="profile-header">
-    <div class="header-container">
-      <img id="avatar" src="https://placeholder.com" alt="Profile" class="avatar">
-      <h1 id="name">Loading Profile...</h1>
-      <p id="bio" class="bio">Syncing dataset logs...</p>
-      <div class="meta-info">
-        <span id="location">📍 Remote Location</span> • <span id="followers">👥 0 Followers</span>
+  <div class="app-shell">
+    <!-- Compact Top Header & KPI Strip -->
+    <header class="top-bar">
+      <div>
+        <div class="brand-tag">RKM Consultance Ecosystem • @rkmconsultancey-ai</div>
+        <div class="brand-title">GitHub Project Portfolio &amp; Registry</div>
       </div>
-      <a id="github-link" href="#" target="_blank" class="btn-profile">🌐 View Complete Profile</a>
-    </div>
-  </header>
 
-  <main class="portfolio-container">
-    <section class="dashboard-section">
-      <h2 class="dashboard-title">📊 Live GitHub Dashboard</h2>
-      <div class="summary-grid">
-        <div class="summary-card">
-          <span class="summary-label">Total Repos</span>
-          <div id="total-repos" class="summary-value blue">0</div>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Verified Projects</span>
-          <div id="verified-projects" class="summary-value green">0</div>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Learning / Sandbox</span>
-          <div id="learning-projects" class="summary-value orange">0</div>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Portfolio / Apps</span>
-          <div id="portfolio-projects" class="summary-value purple">0</div>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">Projects</span><span id="kpiCount" class="kpi-val c-white">0</span></div>
+        <div class="kpi-item"><span class="kpi-label">Baseline</span><span id="kpiBudget" class="kpi-val c-sky">Kshs 0</span></div>
+        <div class="kpi-item"><span class="kpi-label">Actual</span><span id="kpiActual" class="kpi-val c-amber">Kshs 0</span></div>
+        <div class="kpi-item"><span class="kpi-label">Variance</span><span id="kpiVariance" class="kpi-val c-green">Kshs 0</span></div>
+      </div>
+
+      <div class="actions">
+        <label class="btn">
+          Import JSON
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </label>
+        <button onclick="exportJSON()" class="btn btn-sky">Export JSON</button>
+        <button onclick="resetSample()" class="btn btn-amber">Reset</button>
+      </div>
+    </header>
+
+    <!-- Single-Row Add, Search, Sort & View Toggle Toolbar -->
+    <section class="toolbar">
+      <form id="addForm" class="box">
+        <input id="fId" class="w-id" type="text" placeholder="RKM-PRJ-038" required />
+        <input id="fSlug" class="w-slug" type="text" placeholder="repo-slug" required />
+        <input id="fCategory" class="w-cat" type="text" value="05. Client Portals & Consulting CRM" required />
+        <input id="fBudget" class="w-bud" type="number" value="50000" required />
+        <select id="fVisibility" class="w-vis">
+          <option value="PUBLIC">PUBLIC</option>
+          <option value="PRIVATE">PRIVATE</option>
+        </select>
+        <button type="submit" class="btn btn-primary">+ Add</button>
+      </form>
+
+      <div class="box">
+        <input id="searchInput" style="flex:1" type="text" placeholder="Filter #1–N, ID, repo, or category..." />
+        <select id="visFilter" style="width:105px">
+          <option value="ALL">All Vis</option>
+          <option value="PUBLIC">Public</option>
+          <option value="PRIVATE">Private</option>
+        </select>
+        <select id="sortSelect" style="width:125px">
+          <option value="DEFAULT">Order: #1–N</option>
+          <option value="ID_ASC">Sort: ID (A–Z)</option>
+          <option value="NAME_ASC">Sort: Name (A–Z)</option>
+          <option value="BUDGET_DESC">Sort: Budget ↓</option>
+          <option value="VAR_DESC">Sort: Variance ↓</option>
+        </select>
+        <div class="view-toggle">
+          <button type="button" id="btnGrid" class="view-btn active" onclick="setView('grid')">Grid</button>
+          <button type="button" id="btnList" class="view-btn" onclick="setView('list')">List #1–N</button>
         </div>
       </div>
     </section>
 
-    <div class="section-heading">
-      <h2>📂 Verified Repositories</h2>
-      <div class="toolbar">
-        <div id="filter-group" class="filter-group" aria-label="Repository filters">
-          <button class="filter-btn active" data-filter="all" type="button">All</button>
-          <button class="filter-btn" data-filter="portfolio" type="button">Portfolio</button>
-          <button class="filter-btn" data-filter="learning" type="button">Learning</button>
-          <button class="filter-btn" data-filter="utility" type="button">Utilities</button>
-        </div>
-        <input type="text" id="repo-search" placeholder="Filter verified projects...">
-      </div>
-    </div>
-
-    <div id="api-status" class="error-box" style="display:none"></div>
-    <div id="repos-grid" class="repos-grid">
-      <div class="loading-text">Analyzing root file definitions...</div>
-    </div>
-  </main>
+    <!-- Viewport-Fitted Scrollable Output Area -->
+    <main id="contentArea" class="content-area"></main>
+  </div>
 
   <script>
-    const GITHUB_USERNAME = "rkmconsultancey-ai";
-    const FALLBACK_REPOS = [
-      { name: "github-portfolio", description: "Portfolio and dashboard for public GitHub repos.", language: "HTML", html_url: "https://github.com/rkmconsultancey-ai/github-portfolio" },
-      { name: "gitfolio", description: "Minimal developer portfolio template built with Next.js and Tailwind CSS.", language: "JavaScript", html_url: "https://github.com/rkmconsultancey-ai/gitfolio" },
-      { name: "chrome-url-launcher", description: "Launch chrome urls from a lightweight utility project.", language: "JavaScript", html_url: "https://github.com/rkmconsultancey-ai/chrome-url-launcher" },
-      { name: "hello-world", description: "GitHub practice repo to learn the flow and basics.", language: null, html_url: "https://github.com/rkmconsultancey-ai/hello-world" },
-      { name: "Best-Project-to-skill-up", description: "Learning project for improving web development skills.", language: null, html_url: "https://github.com/rkmconsultancey-ai/Best-Project-to-skill-up" },
-      { name: "kilo-tutorial", description: "Tutorial project for building a text editor.", language: null, html_url: "https://github.com/rkmconsultancey-ai/kilo-tutorial" },
-      { name: "rkm-node-app", description: "Node.js sandbox and learning project.", language: null, html_url: "https://github.com/rkmconsultancey-ai/rkm-node-app" },
-      { name: "-rkm-node-app", description: "Node.js and gitignore sandbox for learning.", language: null, html_url: "https://github.com/rkmconsultancey-ai/-rkm-node-app" },
-      { name: "advisory-database", description: "Security vulnerability reference and advisory database.", language: null, html_url: "https://github.com/rkmconsultancey-ai/advisory-database" },
-      { name: "cli", description: "Developer tooling and CLI-related repo.", language: null, html_url: "https://github.com/rkmconsultancey-ai/cli" },
-      { name: "help", description: "Support and issue tracking repository.", language: null, html_url: "https://github.com/rkmconsultancey-ai/help" },
-      { name: "ledgervault-engine", description: "Bookmark organizer and utility project.", language: null, html_url: "https://github.com/rkmconsultancey-ai/ledgervault-engine" },
-      { name: "docker-wps-office", description: "Containerized WPS Office project.", language: null, html_url: "https://github.com/rkmconsultancey-ai/docker-wps-office" },
-      { name: "excel-registration-app", description: "Business app for registration or workflow tasks.", language: null, html_url: "https://github.com/rkmconsultancey-ai/excel-registration-app" }
+    const STORAGE_KEY = "rkm_portfolio_projects_v2";
+    const VIEW_KEY = "rkm_portfolio_view_mode";
+    const GH_BASE = "https://github.com";
+
+    const SAMPLE_PROJECTS = [
+      { id: "RKM-PRJ-001", name: "rkm-consultance-portal", slug: "rkm-consultance-portal", category: "05. Client Portals & Consulting CRM", visibility: "PUBLIC", budget_kshs: 250000, actual: 50000, variance: 200000 },
+      { id: "RKM-PRJ-002", name: "rkm-consultance-book-accounts", slug: "rkm-consultance-book-accounts", category: "01. Accounting & IFRS Finance", visibility: "PRIVATE", budget_kshs: 150000, actual: 45000, variance: 105000 }
     ];
 
-    let GITHUB_TOKEN = sessionStorage.getItem("gh_token");
-    let allRepos = [];
-    let currentFilter = "all";
+    let projects = [...SAMPLE_PROJECTS];
+    let currentView = localStorage.getItem(VIEW_KEY) || "grid";
+    const fmt = (n) => "Kshs " + Number(n || 0).toLocaleString();
 
-    if (!GITHUB_TOKEN) {
-      GITHUB_TOKEN = prompt("Enter your GitHub Personal Access Token to bypass rate-limiting (optional):");
-      if (GITHUB_TOKEN) sessionStorage.setItem("gh_token", GITHUB_TOKEN.trim());
+    function setView(mode) {
+      currentView = mode;
+      localStorage.setItem(VIEW_KEY, mode);
+      document.getElementById("btnGrid").classList.toggle("active", mode === "grid");
+      document.getElementById("btnList").classList.toggle("active", mode === "list");
+      render();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      fetchProfile();
-      fetchRepos();
+    async function loadFromDisk() {
+      try {
+        const res = await fetch("/api/projects");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            projects = data;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+          }
+        }
+      } catch (e) {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (cached) projects = cached;
+      }
+      setView(currentView);
+    }
 
-      document.getElementById("repo-search").addEventListener("input", function (e) {
-        const val = e.target.value.toLowerCase();
-        renderRepos(filterRepos(allRepos, currentFilter, val));
-      });
-
-      document.querySelectorAll(".filter-btn").forEach(button => {
-        button.addEventListener("click", () => {
-          document.querySelectorAll(".filter-btn").forEach(item => item.classList.toggle("active", item === button));
-          currentFilter = button.dataset.filter;
-          renderRepos(filterRepos(allRepos, currentFilter, document.getElementById("repo-search").value.trim().toLowerCase()));
+    async function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      render();
+      try {
+        await fetch("/api/projects", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(projects)
         });
+      } catch (e) {
+        console.warn("Offline mode: saved to localStorage only.");
+      }
+    }
+
+    function getFilteredAndSorted() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const vis = document.getElementById("visFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = projects.filter(p => {
+        const hay = `${p.id} ${p.name} ${p.slug} ${p.category}`.toLowerCase();
+        const matchVis = vis === "ALL" || (p.visibility || "PUBLIC").toUpperCase() === vis;
+        return hay.includes(q) && matchVis;
       });
+
+      if (sort === "ID_ASC") {
+        list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      } else if (sort === "NAME_ASC") {
+        list.sort((a, b) => String(a.slug || a.name).localeCompare(String(b.slug || b.name)));
+      } else if (sort === "BUDGET_DESC") {
+        list.sort((a, b) => Number(b.budget_kshs || b.budget || 0) - Number(a.budget_kshs || a.budget || 0));
+      } else if (sort === "VAR_DESC") {
+        list.sort((a, b) => Number(b.variance ?? 0) - Number(a.variance ?? 0));
+      }
+      return list;
+    }
+
+    function render() {
+      const filtered = getFilteredAndSorted();
+
+      const totBud = projects.reduce((s, p) => s + Number(p.budget_kshs || p.budget || 0), 0);
+      const totAct = projects.reduce((s, p) => s + Number(p.actual || 0), 0);
+      const totVar = projects.reduce((s, p) => s + Number(p.variance ?? ((p.budget_kshs || p.budget || 0) - (p.actual || 0))), 0);
+
+      document.getElementById("kpiCount").textContent = projects.length;
+      document.getElementById("kpiBudget").textContent = fmt(totBud);
+      document.getElementById("kpiActual").textContent = fmt(totAct);
+      document.getElementById("kpiVariance").textContent = fmt(totVar);
+
+      const area = document.getElementById("contentArea");
+
+      if (currentView === "list") {
+        area.innerHTML = `
+          <table class="list-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Project ID</th>
+                <th>Repository Slug</th>
+                <th>Category</th>
+                <th>Visibility</th>
+                <th class="th-right">Budget</th>
+                <th class="th-right">Actual</th>
+                <th class="th-right">Variance</th>
+                <th class="th-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((p, i) => {
+                const origIdx = projects.indexOf(p);
+                const num = i + 1;
+                const slug = p.slug || p.name;
+                const url = (p.github_url && p.github_url.includes("/rkmconsultancey-ai/")) ? p.github_url : (GH_BASE + slug);
+                const isPub = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
+                const bud = Number(p.budget_kshs || p.budget || 0);
+                const act = Number(p.actual || 0);
+                const variance = Number(p.variance ?? (bud - act));
+
+                return `
+                  <tr>
+                    <td class="td-num">#${num}</td>
+                    <td><span class="badge-id">${p.id}</span></td>
+                    <td class="td-repo">${slug}</td>
+                    <td class="td-cat" title="${p.category}">${p.category}</td>
+                    <td><span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span></td>
+                    <td class="td-money c-white">${fmt(bud)}</td>
+                    <td class="td-money c-amber">${fmt(act)}</td>
+                    <td class="td-money c-green">${fmt(variance)}</td>
+                    <td class="td-money">
+                      <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                      <button class="btn-rm" style="margin-left:8px" onclick="removeProject(${origIdx})">Remove</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      } else {
+        area.innerHTML = `
+          <div class="grid-layout">
+            ${filtered.map((p, i) => {
+              const origIdx = projects.indexOf(p);
+              const num = i + 1;
+              const slug = p.slug || p.name;
+              const url = (p.github_url && p.github_url.includes("/rkmconsultancey-ai/")) ? p.github_url : (GH_BASE + slug);
+              const isPub = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
+              const bud = Number(p.budget_kshs || p.budget || 0);
+              const act = Number(p.actual || 0);
+              const variance = Number(p.variance ?? (bud - act));
+
+              return `
+                <article class="card">
+                  <div>
+                    <div class="card-top">
+                      <div class="id-group">
+                        <span class="num-pill">#${num}</span>
+                        <span class="badge-id">${p.id}</span>
+                      </div>
+                      <span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span>
+                    </div>
+                    <div class="card-title" title="${slug}">${slug}</div>
+                    <div class="card-cat" title="${p.category}">${p.category}</div>
+                  </div>
+                  <div class="fin-row">
+                    <div><span class="fin-lbl">Budget</span><span class="fin-num c-white">${fmt(bud)}</span></div>
+                    <div><span class="fin-lbl">Actual</span><span class="fin-num c-amber">${fmt(act)}</span></div>
+                    <div><span class="fin-lbl">Variance</span><span class="fin-num c-green">${fmt(variance)}</span></div>
+                  </div>
+                  <div class="card-foot">
+                    <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">Open on GitHub &rarr;</a>
+                    <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("fId").value.trim();
+      const slug = document.getElementById("fSlug").value.trim().replace(/\s+/g, "-");
+      const category = document.getElementById("fCategory").value.trim();
+      const budget = Number(document.getElementById("fBudget").value) || 0;
+      const visibility = document.getElementById("fVisibility").value;
+
+      projects.unshift({
+        id, name: slug, slug, folder: slug, category, visibility,
+        budget, actual: 0, variance: budget, baseline_budget: budget, budget_kshs: budget,
+        path: `~/Mjunior/Projects/${slug}`,
+        fhs_mount: `~/fhs_master_root/mnt/usb_projects/${slug}`,
+        github_url: GH_BASE + slug,
+        status: "Active"
+      });
+      document.getElementById("fId").value = "";
+      document.getElementById("fSlug").value = "";
+      saveAndRender();
     });
 
-    function getFetchOptions() {
-      const headers = { Accept: "application/vnd.github+json" };
-      if (GITHUB_TOKEN) headers["Authorization"] = `token ${GITHUB_TOKEN}`;
-      return { headers };
-    }
-
-    function setApiStatus(message, isError = true) {
-      const box = document.getElementById("api-status");
-      if (!message) {
-        box.style.display = "none";
-        box.textContent = "";
-        return;
-      }
-
-      box.style.display = "block";
-      box.textContent = message;
-      box.style.borderColor = isError ? "rgba(207, 34, 46, 0.2)" : "rgba(45, 164, 78, 0.2)";
-      box.style.background = isError ? "#fff8f8" : "#f0fff4";
-      box.style.color = isError ? "var(--danger)" : "var(--success)";
-    }
-
-    async function fetchProfile() {
-      try {
-        const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, getFetchOptions());
-        const data = await res.json();
-
-        if (!data || data.message) {
-          throw new Error(data.message || "Profile request failed");
-        }
-
-        document.getElementById("avatar").src = data.avatar_url;
-        document.getElementById("name").textContent = data.name || data.login;
-        document.getElementById("bio").textContent = data.bio || "No biography details available.";
-        document.getElementById("location").textContent = `📍 ${data.location || 'Remote'}`;
-        document.getElementById("followers").textContent = `👥 ${data.followers} Followers`;
-        document.getElementById("github-link").href = data.html_url;
-      } catch (e) {
-        console.error(e);
+    function removeProject(idx) {
+      const p = projects[idx];
+      if (p && confirm(`Remove ${p.id} (${p.slug || p.name})?`)) {
+        projects.splice(idx, 1);
+        saveAndRender();
       }
     }
 
-    function isVerifiedRepo(repo) {
-      if (!repo || repo.fork || repo.archived || repo.private) return false;
-      const name = (repo.name || "").trim();
-      const description = (repo.description || "").trim();
-      const language = repo.language || "";
-      const hasMeaningfulMetadata = Boolean(name && (description || language || repo.has_readme !== false));
-      return hasMeaningfulMetadata;
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(projects, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "projects_meta.json";
+      a.click();
     }
 
-    function classifyRepo(repo) {
-      const name = (repo.name || "").toLowerCase();
-      const description = (repo.description || "").toLowerCase();
-      const text = `${name} ${description}`;
-
-      if (name.includes("portfolio") || name.includes("gitfolio") || text.includes("portfolio")) return "portfolio";
-      if (name.includes("hello") || name.includes("tutorial") || name.includes("learn") || name.includes("sandbox") || name.includes("node") || text.includes("learning") || text.includes("practice")) return "learning";
-      if (name.includes("security") || name.includes("advisory") || name.includes("cve") || text.includes("security") || text.includes("vulnerability")) return "reference";
-      if (name.includes("cli") || name.includes("tool") || name.includes("launcher") || name.includes("engine") || name.includes("app") || text.includes("utility")) return "utility";
-      return "utility";
+    function resetSample() {
+      if (confirm("Reload live projects from disk?")) {
+        loadFromDisk();
+      }
     }
 
-    function renderFallbackState() {
-      const repos = FALLBACK_REPOS.map(repo => ({
-        ...repo,
-        fork: false,
-        archived: false,
-        private: false,
-        has_readme: true
-      }));
-
-      allRepos = repos.filter(isVerifiedRepo);
-      const counts = buildCounts(allRepos);
-      updateDashboardMetrics(counts, allRepos, true);
-      renderRepos(filterRepos(allRepos, currentFilter, ""));
-      setApiStatus("GitHub API request failed. Showing cached fallback data so the dashboard still works.", false);
-    }
-
-    function buildCounts(repos) {
-      return {
-        total: repos.length,
-        verified: repos.length,
-        learning: repos.filter(repo => classifyRepo(repo) === "learning").length,
-        portfolio: repos.filter(repo => classifyRepo(repo) === "portfolio").length,
-        utility: repos.filter(repo => classifyRepo(repo) === "utility").length
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) { projects = data; saveAndRender(); }
+        } catch (err) { alert("Invalid JSON: " + err.message); }
       };
-    }
+      reader.readAsText(file);
+    });
 
-    async function fetchRepos() {
-      const grid = document.getElementById("repos-grid");
-      try {
-        const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`, getFetchOptions());
-        const rawRepos = await res.json();
-
-        if (!Array.isArray(rawRepos)) {
-          throw new Error(rawRepos.message || "Repository request failed");
-        }
-
-        allRepos = rawRepos.filter(isVerifiedRepo);
-        const counts = buildCounts(allRepos);
-        updateDashboardMetrics(counts, allRepos, false);
-        renderRepos(filterRepos(allRepos, currentFilter, ""));
-        setApiStatus("", false);
-      } catch (err) {
-        console.error(err);
-        grid.innerHTML = '<div class="error-text">Unable to load live GitHub repositories.</div>';
-        renderFallbackState();
-      }
-    }
-
-    function updateDashboardMetrics(counts, verifiedRepos, isFallback) {
-      const totalRepos = counts.total || verifiedRepos.length || 0;
-      const verifiedCount = counts.verified || verifiedRepos.length || 0;
-      const learningCount = counts.learning || 0;
-      const portfolioCount = counts.portfolio || 0;
-
-      document.getElementById("total-repos").textContent = totalRepos;
-      document.getElementById("verified-projects").textContent = verifiedCount;
-      document.getElementById("learning-projects").textContent = learningCount;
-      document.getElementById("portfolio-projects").textContent = portfolioCount;
-    }
-
-    function filterRepos(repos, filterName, searchText = "") {
-      const normalizedSearch = searchText.toLowerCase();
-
-      return repos.filter(repo => {
-        const matchesFilter = filterName === "all" || classifyRepo(repo) === filterName;
-        if (!matchesFilter) return false;
-
-        if (!normalizedSearch) return true;
-
-        const name = (repo.name || "").toLowerCase();
-        const desc = (repo.description || "").toLowerCase();
-        const lang = (repo.language || "").toLowerCase();
-        return name.includes(normalizedSearch) || desc.includes(normalizedSearch) || lang.includes(normalizedSearch);
-      });
-    }
-
-    function renderRepos(repos) {
-      const grid = document.getElementById("repos-grid");
-      grid.innerHTML = repos.length ? "" : '<div class="empty-text">No repos match the current filter.</div>';
-
-      repos.forEach(repo => {
-        const category = classifyRepo(repo);
-        const badgeText = category === "portfolio" ? "Portfolio" : category === "learning" ? "Learning" : "Utility";
-        const card = document.createElement("div");
-        card.className = "repo-card";
-        card.innerHTML = `
-          <h3>📦 ${repo.name}</h3>
-          <p>${repo.description || 'No context details provided.'}</p>
-          <div class="card-footer">
-            <span class="badge">${repo.language || 'Data Stream'}</span>
-            <span class="badge ${category === 'learning' ? 'badge-warn' : 'badge-check'}">${badgeText}</span>
-          </div>
-          <a href="${repo.html_url}" target="_blank" class="repo-link">View Source Code →</a>
-        `;
-        grid.appendChild(card);
-      });
-    }
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("visFilter").addEventListener("change", render);
+    document.getElementById("sortSelect").addEventListener("change", render);
+    loadFromDisk();
   </script>
 </body>
 </html>
