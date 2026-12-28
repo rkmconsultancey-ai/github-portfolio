@@ -360,8 +360,8 @@
   <script>
     const STORAGE_KEY = "rkm_portfolio_projects_v2";
     const VIEW_KEY = "rkm_portfolio_view_mode";
-    const GH_BASE = "https://github.com";
-    const LOCAL_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname) ? "/local/" : "http://127.0.0";
+    const GH_BASE = "https://github.com" + "/rkmconsultancey-ai/";
+    const LOCAL_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname) ? "/local/" : ("http://" + "127.0.0.1:8210/local/");
 
     const SAMPLE_PROJECTS = [
       { id: "RKM-PRJ-001", name: "rkm-consultance-portal", slug: "rkm-consultance-portal", category: "05. Client Portals & Consulting CRM", visibility: "PUBLIC", budget_kshs: 250000, actual: 50000, variance: 200000 },
@@ -502,6 +502,7 @@
                     <td class="td-money c-amber">${fmt(act)}</td>
                     <td class="td-money c-green">${fmt(variance)}</td>
                     <td class="td-money">
+                      <a class="gh-link" style="color:var(--green);margin-right:10px" href="${LOCAL_BASE}${encodeURIComponent(slug)}/" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
                       <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                       <button class="btn-rm" style="margin-left:8px" onclick="removeProject(${origIdx})">Remove</button>
                     </td>
@@ -543,7 +544,10 @@
                     <div><span class="fin-lbl">Variance</span><span class="fin-num c-green">${fmt(variance)}</span></div>
                   </div>
                   <div class="card-foot">
-                    <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">Open on GitHub &rarr;</a>
+                    <div style="display:flex;gap:12px;align-items:center">
+                      <a class="gh-link" style="color:var(--green)" href="${LOCAL_BASE}${encodeURIComponent(slug)}/" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
+                      <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                    </div>
                     <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
                   </div>
                 </article>
