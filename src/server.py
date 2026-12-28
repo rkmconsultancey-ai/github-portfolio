@@ -5,6 +5,7 @@ import html
 import json
 import os
 import shutil
+import subprocess
 import urllib.parse
 
 HOME = os.path.expanduser("~")
@@ -89,6 +90,21 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
                 self.send_response(500)
                 self.end_headers()
                 self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+            return
+
+        if clean_path.startswith("/open/"):
+            slug = clean_path[len("/open/"):].strip("/")
+            target_fs = os.path.realpath(os.path.join(PROJECTS_ROOT, slug))
+            root_real = os.path.realpath(PROJECTS_ROOT)
+            if target_fs.startswith(root_real + os.sep) and os.path.isdir(target_fs):
+                subprocess.Popen(["xdg-open", target_fs], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"opened": target_fs}).encode("utf-8"))
+            else:
+                self.send_response(404)
+                self.end_headers()
             return
 
         if clean_path == "/local" or clean_path.startswith("/local/"):

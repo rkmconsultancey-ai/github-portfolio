@@ -351,6 +351,18 @@
       return window.location.protocol + "//github.com" + GH_OWNER_PATH + slug;
     }
 
+    function openMyFiles(slug) {
+      const chromeFilesPath = "Linux files/Mjunior/Projects/" + slug;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(chromeFilesPath).catch(() => {});
+      }
+      if (IS_LOCAL) {
+        fetch("/open/" + encodeURIComponent(slug)).catch(() => {});
+      } else {
+        alert("Path copied for ChromeOS Files app:\n" + chromeFilesPath);
+      }
+    }
+
     function getLocalUrl(slug) {
       return LOCAL_PREFIX + encodeURIComponent(slug) + "/";
     }
@@ -479,7 +491,7 @@
                     <td class="td-money c-amber">${fmt(act)}</td>
                     <td class="td-money c-green">${fmt(variance)}</td>
                     <td class="td-money">
-                      <a class="local-link" style="margin-right:10px" href="${locUrl}" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
+                      <button type="button" class="btn" style="padding:2px 6px;font-size:10px;margin-right:6px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button><a class="local-link" style="margin-right:10px" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
                       <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                       <button class="btn-rm" style="margin-left:8px" onclick="removeProject(${origIdx})">Remove</button>
                     </td>
@@ -522,7 +534,7 @@
                   </div>
                   <div class="card-foot">
                     <div class="links-row">
-                      <a class="local-link" href="${locUrl}" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
+                      <button type="button" class="btn" style="padding:2px 6px;font-size:10px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button><a class="local-link" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
                       <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                     </div>
                     <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
