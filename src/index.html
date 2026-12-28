@@ -348,15 +348,30 @@
       return window.location.protocol + "//github.com" + GH_OWNER_PATH + slug;
     }
 
+    function showToast(msg) {
+      let t = document.getElementById("rkmToast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "rkmToast";
+        t.style.cssText = "position:fixed;bottom:16px;right:16px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;padding:10px 14px;border-radius:8px;font-size:12px;font-family:ui-monospace,monospace;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.5);";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+
     function openMyFiles(slug) {
       const chromeFilesPath = "Linux files/Mjunior/Projects/" + slug;
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(chromeFilesPath).catch(() => {});
-      }
-      if (IS_LOCAL) {
-        fetch("/open/" + encodeURIComponent(slug)).catch(() => {});
+        navigator.clipboard.writeText(chromeFilesPath).then(() => {
+          showToast("Copied for ChromeOS Files app: " + chromeFilesPath);
+        }).catch(() => {
+          showToast("ChromeOS Files path: " + chromeFilesPath);
+        });
       } else {
-        alert("Path copied for ChromeOS Files app:\n" + chromeFilesPath);
+        showToast("ChromeOS Files path: " + chromeFilesPath);
       }
     }
 

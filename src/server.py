@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import csv
 import html
 import json
@@ -181,6 +181,12 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
                 shutil.copy2(META_FILE, META_FILE + ".bak")
                 with open(META_FILE, "w", encoding="utf-8") as f:
                     json.dump(parsed, f, indent=2)
+                static_copy = os.path.join(WEB_DIR, "data", "projects_meta.json")
+                shutil.copy2(META_FILE, static_copy)
+                subprocess.Popen(
+                    ["bash", "-c", f"cd {WEB_DIR} && git add data/projects_meta.json && git commit -m 'chore(sync): mirror projects_meta.json to GitHub Pages' && git push origin main"],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
@@ -197,6 +203,6 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     sync_all_existing()
     port = 8210
-    server = HTTPServer(("127.0.0.1", port), PortfolioHandler)
+    server = ThreadingHTTPServer(("127.0.0.1", port), PortfolioHandler)
     print(f"Verified all local folders & serving RKM Portfolio at http://127.0.0.1:{port}")
     server.serve_forever()
