@@ -264,9 +264,12 @@
       .toolbar { grid-template-columns: 1fr; }
       .box { flex-wrap: wrap; }
     }
+    .local-only { display: revert; }
+    body.public-mode .local-only { display: none !important; }
   </style>
 </head>
-<body>
+<body class="">
+  <script>if (!["localhost","127.0.0.1"].includes(window.location.hostname)) document.body.classList.add("public-mode");</script>
   <div class="app-shell">
     <header class="top-bar">
       <div>
@@ -276,9 +279,9 @@
 
       <div class="kpi-strip">
         <div class="kpi-item"><span class="kpi-label">Projects</span><span id="kpiCount" class="kpi-val c-white">0</span></div>
-        <div class="kpi-item"><span class="kpi-label">Baseline</span><span id="kpiBudget" class="kpi-val c-sky">Kshs 0</span></div>
-        <div class="kpi-item"><span class="kpi-label">Actual</span><span id="kpiActual" class="kpi-val c-amber">Kshs 0</span></div>
-        <div class="kpi-item"><span class="kpi-label">Variance</span><span id="kpiVariance" class="kpi-val c-green">Kshs 0</span></div>
+        <div class="kpi-item local-only"><span class="kpi-label">Baseline</span><span id="kpiBudget" class="kpi-val c-sky">Kshs 0</span></div>
+        <div class="kpi-item local-only"><span class="kpi-label">Actual</span><span id="kpiActual" class="kpi-val c-amber">Kshs 0</span></div>
+        <div class="kpi-item local-only"><span class="kpi-label">Variance</span><span id="kpiVariance" class="kpi-val c-green">Kshs 0</span></div>
       </div>
 
       <div class="actions">
@@ -292,7 +295,7 @@
     </header>
 
     <section class="toolbar">
-      <form id="addForm" class="box">
+      <form id="addForm" class="box local-only">
         <input id="fId" class="w-id" type="text" placeholder="RKM-PRJ-038" required />
         <input id="fSlug" class="w-slug" type="text" placeholder="repo-slug" required />
         <input id="fCategory" class="w-cat" type="text" value="05. Client Portals & Consulting CRM" required />
@@ -440,7 +443,8 @@
 
       let list = projects.filter(p => {
         const hay = `${p.id} ${p.name} ${p.slug} ${p.category}`.toLowerCase();
-        const matchVis = vis === "ALL" || (p.visibility || "PUBLIC").toUpperCase() === vis;
+        const isPubProj = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
+        const matchVis = (!IS_LOCAL ? isPubProj : (vis === "ALL" || (p.visibility || "PUBLIC").toUpperCase() === vis));
         return hay.includes(q) && matchVis;
       });
 
@@ -476,12 +480,12 @@
                 <th>Category</th>
                 <th>Status</th>
                 <th>Visibility</th>
-                <th class="th-right">Budget</th>
-                <th class="th-right">Actual</th>
-                <th class="th-right">Variance</th>
-                <th>Local Folder (My Files)</th>
+                <th class="th-right local-only">Budget</th>
+                <th class="th-right local-only">Actual</th>
+                <th class="th-right local-only">Variance</th>
+                <th class="local-only">Local Folder (My Files)</th>
                 <th>GitHub Repo</th>
-                <th class="th-right">Action</th>
+                <th class="th-right local-only">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -504,20 +508,20 @@
                     <td class="td-cat" title="${p.category}">${p.category}</td>
                     <td style="color:var(--green);font-size:11px;font-weight:600">${status}</td>
                     <td><span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span></td>
-                    <td class="td-money c-white">${fmt(bud)}</td>
-                    <td class="td-money c-amber">${fmt(act)}</td>
-                    <td class="td-money c-green">${fmt(variance)}</td>
-                    <td>
+                    <td class="td-money c-white local-only">${fmt(bud)}</td>
+                    <td class="td-money c-amber local-only">${fmt(act)}</td>
+                    <td class="td-money c-green local-only">${fmt(variance)}</td>
+                    <td class="local-only">
                       <div style="display:flex;align-items:center;gap:8px">
                         <button type="button" class="btn" style="padding:2px 7px;font-size:10px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button>
-                        <a class="local-link" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
+                        <a class="local-link local-only" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
                       </div>
                     </td>
                     <td>
                       <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                     </td>
-                    <td class="td-money">
-                      <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
+                    <td class="td-money local-only">
+                      <button class="btn-rm local-only" onclick="removeProject(${origIdx})">Remove</button>
                     </td>
                   </tr>
                 `;
@@ -551,17 +555,17 @@
                     <div class="card-title" title="${slug}">${slug}</div>
                     <div class="card-cat" title="${p.category}">${p.category}</div>
                   </div>
-                  <div class="fin-row">
+                  <div class="fin-row local-only">
                     <div><span class="fin-lbl">Budget</span><span class="fin-num c-white">${fmt(bud)}</span></div>
                     <div><span class="fin-lbl">Actual</span><span class="fin-num c-amber">${fmt(act)}</span></div>
                     <div><span class="fin-lbl">Variance</span><span class="fin-num c-green">${fmt(variance)}</span></div>
                   </div>
                   <div class="card-foot">
                     <div class="links-row">
-                      <button type="button" class="btn" style="padding:2px 6px;font-size:10px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button><a class="local-link" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
+                      <button type="button" class="btn local-only" style="padding:2px 6px;font-size:10px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button><a class="local-link local-only" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
                       <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                     </div>
-                    <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
+                    <button class="btn-rm local-only" onclick="removeProject(${origIdx})">Remove</button>
                   </div>
                 </article>
               `;

@@ -73,6 +73,14 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=WEB_DIR, **kwargs)
 
+    def version_string(self):
+        return "RKM-Server"
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        super().end_headers()
+
     def do_GET(self):
         parsed_url = urllib.parse.urlparse(self.path)
         clean_path = urllib.parse.unquote(parsed_url.path)
