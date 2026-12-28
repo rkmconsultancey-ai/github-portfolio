@@ -37,8 +37,6 @@
       max-width: 1600px;
       margin: 0 auto;
     }
-
-    /* Top Header + KPI Strip */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -75,7 +73,6 @@
     .c-sky { color: var(--accent); }
     .c-amber { color: var(--amber); }
     .c-green { color: var(--green); }
-
     .actions { display: flex; gap: 6px; align-items: center; }
     .btn {
       background: #1e293b;
@@ -94,8 +91,6 @@
     .btn-primary:hover { background: var(--accent-hover); color: #082f49; }
     .btn-amber { color: var(--amber); }
     .btn-sky { color: var(--accent); }
-
-    /* View Toggle Pills */
     .view-toggle {
       display: inline-flex;
       background: var(--panel-alt);
@@ -115,12 +110,7 @@
       cursor: pointer;
       transition: 0.15s;
     }
-    .view-btn.active {
-      background: var(--accent);
-      color: #082f49;
-    }
-
-    /* Compact Add + Filter Toolbar */
+    .view-btn.active { background: var(--accent); color: #082f49; }
     .toolbar {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
@@ -152,8 +142,6 @@
     .w-cat { flex: 1.1; }
     .w-bud { width: 90px; }
     .w-vis { width: 82px; }
-
-    /* Scrollable Viewport Container */
     .content-area {
       flex: 1;
       overflow-y: auto;
@@ -161,8 +149,6 @@
     }
     .content-area::-webkit-scrollbar { width: 6px; }
     .content-area::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-
-    /* Grid View */
     .grid-layout {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -206,10 +192,8 @@
     .badge-vis { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
     .vis-pub { background: rgba(52, 211, 153, 0.12); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.3); }
     .vis-prv { background: rgba(251, 191, 36, 0.12); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.3); }
-
     .card-title { font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-cat { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .fin-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -222,7 +206,6 @@
     }
     .fin-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; display: block; }
     .fin-num { font-family: ui-monospace, monospace; font-weight: 600; font-size: 11px; }
-
     .card-foot {
       display: flex;
       justify-content: space-between;
@@ -230,8 +213,7 @@
       padding-top: 6px;
       border-top: 1px solid var(--border);
     }
-
-    /* Numbered List / Table View */
+    .links-row { display: flex; gap: 12px; align-items: center; }
     .list-table {
       width: 100%;
       border-collapse: collapse;
@@ -253,25 +235,18 @@
       border-bottom: 1px solid var(--border);
       z-index: 2;
     }
-    .list-table tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.12s;
-    }
+    .list-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
     .list-table tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
-    .list-table td {
-      padding: 7px 10px;
-      font-size: 12px;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
+    .list-table td { padding: 7px 10px; font-size: 12px; vertical-align: middle; white-space: nowrap; }
     .td-num { font-family: ui-monospace, monospace; font-weight: 700; color: var(--muted); width: 46px; }
     .td-repo { font-weight: 700; color: #fff; }
     .td-cat { color: var(--muted); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
     .td-money { font-family: ui-monospace, monospace; text-align: right; }
     .th-right { text-align: right !important; }
-
     .gh-link { color: var(--accent); text-decoration: none; font-size: 11px; font-weight: 600; }
     .gh-link:hover { color: var(--accent-hover); text-decoration: underline; }
+    .local-link { color: var(--green); text-decoration: none; font-size: 11px; font-weight: 600; }
+    .local-link:hover { text-decoration: underline; }
     .btn-rm {
       background: transparent;
       border: none;
@@ -283,7 +258,6 @@
       border-radius: 4px;
     }
     .btn-rm:hover { background: rgba(251, 113, 133, 0.15); }
-
     @media (max-width: 1024px) {
       html, body { height: auto; overflow: auto; }
       .app-shell { height: auto; }
@@ -294,7 +268,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Compact Top Header & KPI Strip -->
     <header class="top-bar">
       <div>
         <div class="brand-tag">RKM Consultance Ecosystem • @rkmconsultancey-ai</div>
@@ -314,11 +287,10 @@
           <input type="file" id="importFile" accept=".json" style="display:none" />
         </label>
         <button onclick="exportJSON()" class="btn btn-sky">Export JSON</button>
-        <button onclick="resetSample()" class="btn btn-amber">Reset</button>
+        <button onclick="resetSample()" class="btn btn-amber">Reload</button>
       </div>
     </header>
 
-    <!-- Single-Row Add, Search, Sort & View Toggle Toolbar -->
     <section class="toolbar">
       <form id="addForm" class="box">
         <input id="fId" class="w-id" type="text" placeholder="RKM-PRJ-038" required />
@@ -353,15 +325,15 @@
       </div>
     </section>
 
-    <!-- Viewport-Fitted Scrollable Output Area -->
     <main id="contentArea" class="content-area"></main>
   </div>
 
   <script>
-    const STORAGE_KEY = "rkm_portfolio_projects_v2";
+    const STORAGE_KEY = "rkm_portfolio_projects_v3";
     const VIEW_KEY = "rkm_portfolio_view_mode";
-    const GH_BASE = "https://github.com" + "/rkmconsultancey-ai/";
-    const LOCAL_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname) ? "/local/" : ("http://" + "127.0.0.1:8210/local/");
+    const IS_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const GH_OWNER_PATH = "/rkmconsultancey-ai/";
+    const LOCAL_PREFIX = IS_LOCAL ? "/local/" : ("http://" + "127.0.0.1" + ":8210/local/");
 
     const SAMPLE_PROJECTS = [
       { id: "RKM-PRJ-001", name: "rkm-consultance-portal", slug: "rkm-consultance-portal", category: "05. Client Portals & Consulting CRM", visibility: "PUBLIC", budget_kshs: 250000, actual: 50000, variance: 200000 },
@@ -371,6 +343,17 @@
     let projects = [...SAMPLE_PROJECTS];
     let currentView = localStorage.getItem(VIEW_KEY) || "grid";
     const fmt = (n) => "Kshs " + Number(n || 0).toLocaleString();
+
+    function getGitHubUrl(p, slug) {
+      if (p.github_url && p.github_url.indexOf(GH_OWNER_PATH) !== -1) {
+        return p.github_url;
+      }
+      return window.location.protocol + "//github.com" + GH_OWNER_PATH + slug;
+    }
+
+    function getLocalUrl(slug) {
+      return LOCAL_PREFIX + encodeURIComponent(slug) + "/";
+    }
 
     function setView(mode) {
       currentView = mode;
@@ -382,11 +365,10 @@
 
     async function loadFromDisk() {
       let loaded = false;
-      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-      const endpoints = isLocal ? ["/api/projects", "./data/projects_meta.json"] : ["./data/projects_meta.json"];
-      for (const endpoint of endpoints) {
+      const endpoints = IS_LOCAL ? ["/api/projects", "./data/projects_meta.json"] : ["./data/projects_meta.json"];
+      for (const ep of endpoints) {
         try {
-          const res = await fetch(endpoint + "?t=" + Date.now());
+          const res = await fetch(ep + "?v=" + Date.now());
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data) && data.length > 0) {
@@ -416,14 +398,14 @@
     async function saveAndRender() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
       render();
-      try {
-        await fetch("/api/projects", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(projects)
-        });
-      } catch (e) {
-        console.warn("Offline mode: saved to localStorage only.");
+      if (IS_LOCAL) {
+        try {
+          await fetch("/api/projects", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(projects)
+          });
+        } catch (e) {}
       }
     }
 
@@ -438,15 +420,10 @@
         return hay.includes(q) && matchVis;
       });
 
-      if (sort === "ID_ASC") {
-        list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
-      } else if (sort === "NAME_ASC") {
-        list.sort((a, b) => String(a.slug || a.name).localeCompare(String(b.slug || b.name)));
-      } else if (sort === "BUDGET_DESC") {
-        list.sort((a, b) => Number(b.budget_kshs || b.budget || 0) - Number(a.budget_kshs || a.budget || 0));
-      } else if (sort === "VAR_DESC") {
-        list.sort((a, b) => Number(b.variance ?? 0) - Number(a.variance ?? 0));
-      }
+      if (sort === "ID_ASC") list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      else if (sort === "NAME_ASC") list.sort((a, b) => String(a.slug || a.name).localeCompare(String(b.slug || b.name)));
+      else if (sort === "BUDGET_DESC") list.sort((a, b) => Number(b.budget_kshs || b.budget || 0) - Number(a.budget_kshs || a.budget || 0));
+      else if (sort === "VAR_DESC") list.sort((a, b) => Number(b.variance ?? 0) - Number(a.variance ?? 0));
       return list;
     }
 
@@ -477,15 +454,15 @@
                 <th class="th-right">Budget</th>
                 <th class="th-right">Actual</th>
                 <th class="th-right">Variance</th>
-                <th class="th-right">Actions</th>
+                <th class="th-right">Links &amp; Actions</th>
               </tr>
             </thead>
             <tbody>
               ${filtered.map((p, i) => {
                 const origIdx = projects.indexOf(p);
-                const num = i + 1;
                 const slug = p.slug || p.name;
-                const url = (p.github_url && p.github_url.includes("/rkmconsultancey-ai/")) ? p.github_url : (GH_BASE + slug);
+                const ghUrl = getGitHubUrl(p, slug);
+                const locUrl = getLocalUrl(slug);
                 const isPub = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
                 const bud = Number(p.budget_kshs || p.budget || 0);
                 const act = Number(p.actual || 0);
@@ -493,7 +470,7 @@
 
                 return `
                   <tr>
-                    <td class="td-num">#${num}</td>
+                    <td class="td-num">#${i + 1}</td>
                     <td><span class="badge-id">${p.id}</span></td>
                     <td class="td-repo">${slug}</td>
                     <td class="td-cat" title="${p.category}">${p.category}</td>
@@ -502,8 +479,8 @@
                     <td class="td-money c-amber">${fmt(act)}</td>
                     <td class="td-money c-green">${fmt(variance)}</td>
                     <td class="td-money">
-                      <a class="gh-link" style="color:var(--green);margin-right:10px" href="${LOCAL_BASE}${encodeURIComponent(slug)}/" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
-                      <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                      <a class="local-link" style="margin-right:10px" href="${locUrl}" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
+                      <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                       <button class="btn-rm" style="margin-left:8px" onclick="removeProject(${origIdx})">Remove</button>
                     </td>
                   </tr>
@@ -517,9 +494,9 @@
           <div class="grid-layout">
             ${filtered.map((p, i) => {
               const origIdx = projects.indexOf(p);
-              const num = i + 1;
               const slug = p.slug || p.name;
-              const url = (p.github_url && p.github_url.includes("/rkmconsultancey-ai/")) ? p.github_url : (GH_BASE + slug);
+              const ghUrl = getGitHubUrl(p, slug);
+              const locUrl = getLocalUrl(slug);
               const isPub = (p.visibility || "PUBLIC").toUpperCase() === "PUBLIC";
               const bud = Number(p.budget_kshs || p.budget || 0);
               const act = Number(p.actual || 0);
@@ -530,7 +507,7 @@
                   <div>
                     <div class="card-top">
                       <div class="id-group">
-                        <span class="num-pill">#${num}</span>
+                        <span class="num-pill">#${i + 1}</span>
                         <span class="badge-id">${p.id}</span>
                       </div>
                       <span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span>
@@ -544,9 +521,9 @@
                     <div><span class="fin-lbl">Variance</span><span class="fin-num c-green">${fmt(variance)}</span></div>
                   </div>
                   <div class="card-foot">
-                    <div style="display:flex;gap:12px;align-items:center">
-                      <a class="gh-link" style="color:var(--green)" href="${LOCAL_BASE}${encodeURIComponent(slug)}/" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
-                      <a class="gh-link" href="${url}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                    <div class="links-row">
+                      <a class="local-link" href="${locUrl}" target="_blank" rel="noopener noreferrer">Local Folder &rarr;</a>
+                      <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
                     </div>
                     <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
                   </div>
@@ -569,9 +546,9 @@
       projects.unshift({
         id, name: slug, slug, folder: slug, category, visibility,
         budget, actual: 0, variance: budget, baseline_budget: budget, budget_kshs: budget,
-        path: `~/Mjunior/Projects/${slug}`,
-        fhs_mount: `~/fhs_master_root/mnt/usb_projects/${slug}`,
-        github_url: GH_BASE + slug,
+        path: "~/Mjunior/Projects/" + slug,
+        fhs_mount: "~/fhs_master_root/mnt/usb_projects/" + slug,
+        github_url: "https:" + "//github.com" + GH_OWNER_PATH + slug,
         status: "Active"
       });
       document.getElementById("fId").value = "";
@@ -596,9 +573,8 @@
     }
 
     function resetSample() {
-      if (confirm("Reload live projects from disk?")) {
-        loadFromDisk();
-      }
+      localStorage.removeItem(STORAGE_KEY);
+      loadFromDisk();
     }
 
     document.getElementById("importFile").addEventListener("change", (e) => {
