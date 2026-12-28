@@ -144,7 +144,7 @@
     .w-vis { width: 82px; }
     .content-area {
       flex: 1;
-      overflow-y: auto;
+      overflow: auto;
       padding-right: 4px;
     }
     .content-area::-webkit-scrollbar { width: 6px; }
@@ -462,11 +462,14 @@
                 <th>Project ID</th>
                 <th>Repository Slug</th>
                 <th>Category</th>
+                <th>Status</th>
                 <th>Visibility</th>
                 <th class="th-right">Budget</th>
                 <th class="th-right">Actual</th>
                 <th class="th-right">Variance</th>
-                <th class="th-right">Links &amp; Actions</th>
+                <th>Local Folder (My Files)</th>
+                <th>GitHub Repo</th>
+                <th class="th-right">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -479,6 +482,7 @@
                 const bud = Number(p.budget_kshs || p.budget || 0);
                 const act = Number(p.actual || 0);
                 const variance = Number(p.variance ?? (bud - act));
+                const status = p.status || "Active";
 
                 return `
                   <tr>
@@ -486,14 +490,22 @@
                     <td><span class="badge-id">${p.id}</span></td>
                     <td class="td-repo">${slug}</td>
                     <td class="td-cat" title="${p.category}">${p.category}</td>
+                    <td style="color:var(--green);font-size:11px;font-weight:600">${status}</td>
                     <td><span class="badge-vis ${isPub ? "vis-pub" : "vis-prv"}">${isPub ? "PUBLIC" : "PRIVATE"}</span></td>
                     <td class="td-money c-white">${fmt(bud)}</td>
                     <td class="td-money c-amber">${fmt(act)}</td>
                     <td class="td-money c-green">${fmt(variance)}</td>
-                    <td class="td-money">
-                      <button type="button" class="btn" style="padding:2px 6px;font-size:10px;margin-right:6px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button><a class="local-link" style="margin-right:10px" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <button type="button" class="btn" style="padding:2px 7px;font-size:10px" onclick="openMyFiles('${slug}')" title="Open in My files / Copy path">My Files</button>
+                        <a class="local-link" href="${locUrl}" target="_blank" rel="noopener noreferrer">Browse &rarr;</a>
+                      </div>
+                    </td>
+                    <td>
                       <a class="gh-link" href="${ghUrl}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
-                      <button class="btn-rm" style="margin-left:8px" onclick="removeProject(${origIdx})">Remove</button>
+                    </td>
+                    <td class="td-money">
+                      <button class="btn-rm" onclick="removeProject(${origIdx})">Remove</button>
                     </td>
                   </tr>
                 `;
